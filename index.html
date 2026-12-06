@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Visualizer</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+      :root {
+        --bg: #08090d;
+        --white: #ffffff;
+        --muted: rgba(255, 255, 255, 0.45);
+        --accent: #fa4268;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 320px;
+        overflow: hidden;
+        background: var(--bg);
+        color: white;
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "SF Pro Display",
+          sans-serif;
+      }
+
+      /* Ambient background */
+
+      .ambient {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse at 13% 13%,
+            rgba(105, 128, 255, 0.13),
+            transparent 25%
+          ),
+          radial-gradient(
+            ellipse at 87% 14%,
+            rgba(177, 112, 255, 0.12),
+            transparent 26%
+          ),
+          radial-gradient(
+            ellipse at 5% 24%,
+            rgba(42, 121, 190, 0.09),
+            transparent 18%
+          ),
+          radial-gradient(
+            ellipse at 96% 25%,
+            rgba(73, 93, 190, 0.1),
+            transparent 20%
+          ),
+          radial-gradient(
+            1px 1px at 4% 12%,
+            rgba(255, 255, 255, 0.9) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 9% 27%,
+            rgba(205, 220, 255, 0.8) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 18% 3%,
+            rgba(255, 255, 255, 0.85) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 27% 14%,
+            rgba(220, 210, 255, 0.8) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 73% 7%,
+            rgba(255, 255, 255, 0.9) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 82% 25%,
+            rgba(205, 220, 255, 0.8) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 91% 4%,
+            rgba(255, 255, 255, 0.85) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 97% 15%,
+            rgba(220, 210, 255, 0.8) 45%,
+            transparent 100%
+          ),
+          radial-gradient(2px 2px at 3% 7%, #fff 45%, transparent 100%),
+          radial-gradient(1px 1px at 8% 14%, #c9d5ff 45%, transparent 100%),
+          radial-gradient(2px 2px at 13% 5%, #e9e4ff 45%, transparent 100%),
+          radial-gradient(1px 1px at 19% 17%, #fff 45%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 25% 9%, #b8caff 45%, transparent 100%),
+          radial-gradient(1px 1px at 31% 19%, #fff 45%, transparent 100%),
+          radial-gradient(2px 2px at 69% 12%, #fff 45%, transparent 100%),
+          radial-gradient(1px 1px at 75% 5%, #c9d5ff 45%, transparent 100%),
+          radial-gradient(
+            1.5px 1.5px at 81% 17%,
+            #e9e4ff 45%,
+            transparent 100%
+          ),
+          radial-gradient(2px 2px at 87% 8%, #fff 45%, transparent 100%),
+          radial-gradient(1px 1px at 93% 19%, #b8caff 45%, transparent 100%),
+          radial-gradient(1.5px 1.5px at 98% 5%, #fff 45%, transparent 100%),
+          radial-gradient(
+            2.5px 2.5px at 5% 24%,
+            rgba(255, 255, 255, 0.95) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 11% 19%,
+            rgba(190, 210, 255, 0.9) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 17% 28%,
+            rgba(235, 230, 255, 0.95) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 23% 21%,
+            rgba(255, 255, 255, 0.85) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2.5px 2.5px at 29% 29%,
+            rgba(190, 210, 255, 0.9) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 72% 25%,
+            rgba(255, 255, 255, 0.9) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 78% 20%,
+            rgba(225, 220, 255, 0.95) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 84% 29%,
+            rgba(190, 210, 255, 0.9) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2.5px 2.5px at 90% 22%,
+            rgba(255, 255, 255, 0.95) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 96% 28%,
+            rgba(220, 225, 255, 0.9) 45%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 2% 31%,
+            rgba(255, 255, 255, 0.98) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 7% 37%,
+            rgba(188, 210, 255, 0.95) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 14% 34%,
+            rgba(240, 232, 255, 0.98) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 21% 39%,
+            rgba(255, 255, 255, 0.9) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 28% 35%,
+            rgba(190, 215, 255, 0.95) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 33% 27%,
+            rgba(255, 255, 255, 0.92) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 67% 34%,
+            rgba(255, 255, 255, 0.96) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 73% 39%,
+            rgba(190, 210, 255, 0.94) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 80% 33%,
+            rgba(238, 228, 255, 0.98) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 86% 38%,
+            rgba(255, 255, 255, 0.92) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 93% 34%,
+            rgba(190, 215, 255, 0.95) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 99% 40%,
+            rgba(255, 255, 255, 0.9) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            24px 24px at 14% 34%,
+            rgba(126, 151, 255, 0.28),
+            transparent 70%
+          ),
+          radial-gradient(
+            28px 28px at 80% 33%,
+            rgba(190, 132, 255, 0.24),
+            transparent 70%
+          ),
+          radial-gradient(
+            18px 18px at 2% 31%,
+            rgba(255, 255, 255, 0.22),
+            transparent 70%
+          ),
+          radial-gradient(
+            20px 20px at 93% 34%,
+            rgba(154, 178, 255, 0.2),
+            transparent 70%
+          ),
+          radial-gradient(
+            4px 4px at 2% 63%,
+            rgba(255, 255, 255, 0.98) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 8% 69%,
+            rgba(188, 210, 255, 0.95) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 15% 65%,
+            rgba(240, 232, 255, 0.98) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 22% 72%,
+            rgba(255, 255, 255, 0.9) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 29% 67%,
+            rgba(190, 215, 255, 0.95) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 34% 76%,
+            rgba(255, 255, 255, 0.92) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 66% 68%,
+            rgba(255, 255, 255, 0.96) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 72% 73%,
+            rgba(190, 210, 255, 0.94) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 79% 66%,
+            rgba(238, 228, 255, 0.98) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 86% 72%,
+            rgba(255, 255, 255, 0.92) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            4px 4px at 93% 67%,
+            rgba(190, 215, 255, 0.95) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 99% 75%,
+            rgba(255, 255, 255, 0.9) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            24px 24px at 15% 65%,
+            rgba(126, 151, 255, 0.28),
+            transparent 70%
+          ),
+          radial-gradient(
+            28px 28px at 79% 66%,
+            rgba(190, 132, 255, 0.24),
+            transparent 70%
+          ),
+          radial-gradient(
+            18px 18px at 2% 63%,
+            rgba(255, 255, 255, 0.22),
+            transparent 70%
+          ),
+          radial-gradient(
+            20px 20px at 93% 67%,
+            rgba(154, 178, 255, 0.2),
+            transparent 70%
+          ),
+          radial-gradient(
+            2px 2px at 4% 82%,
+            rgba(255, 255, 255, 0.9) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 10% 78%,
+            rgba(190, 210, 255, 0.95) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 18% 85%,
+            rgba(240, 232, 255, 0.9) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 25% 80%,
+            rgba(255, 255, 255, 0.94) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 32% 88%,
+            rgba(190, 215, 255, 0.9) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 68% 83%,
+            rgba(255, 255, 255, 0.95) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 75% 79%,
+            rgba(190, 210, 255, 0.9) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 82% 86%,
+            rgba(238, 228, 255, 0.95) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 89% 81%,
+            rgba(255, 255, 255, 0.9) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            3px 3px at 96% 88%,
+            rgba(190, 215, 255, 0.94) 42%,
+            transparent 100%
+          ),
+          radial-gradient(
+            14px 14px at 18% 85%,
+            rgba(126, 151, 255, 0.16),
+            transparent 70%
+          ),
+          radial-gradient(
+            16px 16px at 82% 86%,
+            rgba(190, 132, 255, 0.16),
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse at 50% 90%,
+            rgba(250, 66, 104, 0.12),
+            transparent 48%
+          ),
+          radial-gradient(
+            ellipse at 10% 20%,
+            rgba(90, 80, 220, 0.08),
+            transparent 40%
+          ),
+          radial-gradient(
+            1px 1px at 8% 18%,
+            rgba(255, 255, 255, 0.8) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 17% 72%,
+            rgba(190, 215, 255, 0.65) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1.5px 1.5px at 28% 38%,
+            rgba(255, 255, 255, 0.7) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 43% 12%,
+            rgba(205, 220, 255, 0.7) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 57% 63%,
+            rgba(255, 255, 255, 0.65) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1.5px 1.5px at 72% 27%,
+            rgba(220, 230, 255, 0.7) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 83% 76%,
+            rgba(255, 255, 255, 0.75) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            1px 1px at 94% 45%,
+            rgba(190, 215, 255, 0.6) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 12% 44%,
+            rgba(255, 255, 255, 0.9) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 36% 82%,
+            rgba(205, 220, 255, 0.8) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 63% 16%,
+            rgba(255, 255, 255, 0.85) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            2px 2px at 89% 58%,
+            rgba(220, 230, 255, 0.9) 50%,
+            transparent 100%
+          ),
+          radial-gradient(
+            ellipse at 18% 28%,
+            rgba(38, 70, 150, 0.32),
+            transparent 34%
+          ),
+          radial-gradient(
+            ellipse at 78% 38%,
+            rgba(86, 35, 125, 0.28),
+            transparent 38%
+          ),
+          radial-gradient(
+            ellipse at 52% 78%,
+            rgba(20, 94, 130, 0.2),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 88% 20%,
+            #bf9b73 0%,
+            #765c70 24%,
+            #282942 54%,
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 88% 20%,
+            transparent 0 13%,
+            rgba(231, 195, 153, 0.28) 13.5% 14%,
+            transparent 14.5%
+          ),
+          radial-gradient(ellipse at 50% 50%, #11182a 0%, #08090d 72%), #08090d;
+        z-index: 0;
+      }
+
+      /* Main */
+
+      main {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 20px;
+        height: calc(100% - 118px);
+        padding: 7vh 24px 0;
+      }
+
+      /* Video preview */
+
+      #videoWrapper {
+        position: relative;
+        flex: 0 1 auto;
+        width: min(860px, 86vw);
+        height: min(48vh, 500px);
+
+        max-height: 540px;
+        min-height: 200px;
+
+        border-radius: 32px;
+
+        overflow: hidden;
+
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.02)
+        );
+
+        border: 1px solid rgba(255, 255, 255, 0.12);
+
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+
+        box-shadow:
+          0 50px 120px rgba(0, 0, 0, 0.55),
+          0 0 120px rgba(250, 66, 104, 0.08);
+      }
+
+      #videoWrapper::after {
+        content: "";
+
+        position: absolute;
+
+        top: 0;
+        left: 0;
+        right: 0;
+
+        height: 90px;
+
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.08),
+          transparent
+        );
+
+        pointer-events: none;
+      }
+
+      #videoWrapper::before {
+        content: "";
+
+        position: absolute;
+
+        inset: -120px;
+
+        z-index: -1;
+
+        background: radial-gradient(
+          ellipse,
+          rgba(250, 66, 104, 0.18),
+          transparent 75%
+        );
+
+        filter: blur(100px);
+      }
+
+      #preview {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        opacity: 0.9;
+      }
+
+      .video-overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.12),
+          transparent 50%,
+          rgba(8, 9, 13, 0.4)
+        );
+      }
+
+      /* Visualizer */
+
+      #canvas {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 76px;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      /* Center information */
+
+      .info {
+        position: relative;
+        margin: 0 auto;
+        text-align: center;
+        z-index: 6;
+        pointer-events: none;
+
+        padding-bottom: 20px;
+
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 4px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.42);
+        margin-bottom: 13px;
+      }
+
+      .info h1 {
+        font-size: clamp(27px, 4vw, 42px);
+
+        font-weight: 700;
+
+        letter-spacing: -2px;
+
+        background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.65));
+
+        -webkit-background-clip: text;
+
+        background-clip: text;
+
+        color: transparent;
+
+        text-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+      }
+
+      .info p {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.42);
+        margin-top: 10px;
+        letter-spacing: 1px;
+      }
+
+      /* Bottom controls */
+
+      footer {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: auto;
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+        z-index: 8;
+      }
+
+      #connect {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 14px 24px;
+        color: white;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.09);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        cursor: pointer;
+        transition: 0.3s ease;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      #connect:hover {
+        background: rgba(255, 255, 255, 0.17);
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      #connect:active {
+        transform: scale(0.96);
+      }
+
+      .connect-icon {
+        font-size: 16px;
+      }
+
+      .hint {
+        text-align: center;
+        font-size: 9px;
+        color: rgba(255, 255, 255, 0.24);
+        letter-spacing: 1px;
+      }
+
+      /* Responsive */
+
+      @media (max-width: 600px) {
+        #videoWrapper {
+          width: 90vw;
+          height: min(36vh, 300px);
+          border-radius: 18px;
+        }
+
+        .info h1 {
+          font-size: 29px;
+        }
+      }
+
+      @media (max-height: 560px) {
+        #videoWrapper {
+          height: 32vh;
+          min-height: 140px;
+        }
+        .info h1 {
+          font-size: clamp(22px, 4vw, 34px);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="ambient"></div>
+
+    <main>
+      <div id="videoWrapper">
+        <video id="preview" autoplay playsinline muted></video>
+        <div class="video-overlay"></div>
+      </div>
+
+      <div class="info">
+        <div class="eyebrow">AUDIO EXPERIENCE</div>
+        <h1>Feel the Music.</h1>
+        <p>Every frequency tells a story.</p>
+      </div>
+    </main>
+
+    <footer>
+      <button id="connect">
+        <span class="connect-icon" aria-hidden="true">♫</span>
+        <span id="buttonText">Connect Audio & Screen</span>
+      </button>
+    </footer>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      const video = document.getElementById("preview");
+
+      const button = document.getElementById("connect");
+      const buttonText = document.getElementById("buttonText");
+      const statusText = null;
+      const statusDot = null;
+
+      let audioCtx;
+      let analyser;
+      let source;
+      let stream;
+      let dataArray;
+      let animationId;
+
+      let smoothValues = new Float32Array(128);
+      let peakValues = new Float32Array(128);
+      const audioSparks = [];
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        width = document.documentElement.clientWidth || window.innerWidth;
+        height = document.documentElement.clientHeight || window.innerHeight;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("resize", resize);
+      window.addEventListener("orientationchange", () =>
+        window.setTimeout(resize, 150),
+      );
+      resize();
+
+      /* Connection */
+
+      button.addEventListener("click", async () => {
+        if (stream) {
+          stopAudio();
+          return;
+        }
+
+        try {
+          if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getDisplayMedia
+          ) {
+            throw new Error(
+              "Screen sharing requires a recent browser and HTTPS or localhost.",
+            );
+          }
+          stream = await navigator.mediaDevices.getDisplayMedia({
+            video: true,
+            audio: true,
+          });
+
+          video.srcObject = stream;
+
+          if (!stream.getAudioTracks().length) {
+            buttonText.textContent = "Reconnect Audio & Screen";
+            stream
+              .getVideoTracks()[0]
+              ?.addEventListener("ended", stopAudio, { once: true });
+            return;
+          }
+
+          const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass)
+            throw new Error("This browser does not support the Web Audio API.");
+          audioCtx = new AudioContextClass();
+
+          await audioCtx.resume();
+
+          source = audioCtx.createMediaStreamSource(stream);
+
+          analyser = audioCtx.createAnalyser();
+
+          analyser.fftSize = 1024;
+          analyser.smoothingTimeConstant = 0.58;
+
+          source.connect(analyser);
+
+          dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+          buttonText.textContent = "Disconnect Audio";
+
+          stream.getTracks().forEach((track) => {
+            track.addEventListener("ended", stopAudio, { once: true });
+          });
+
+          draw();
+        } catch (error) {
+          console.error(error);
+
+          statusText.textContent =
+            error && error.name === "NotAllowedError"
+              ? "SHARING CANCELLED"
+              : "CONNECTION FAILED";
+          buttonText.textContent = "Connect Audio & Screen";
+          stopAudio();
+        }
+      });
+
+      /* Disconnect */
+
+      function stopAudio() {
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+
+        if (stream) {
+          stream.getTracks().forEach((track) => track.stop());
+          stream = null;
+        }
+
+        if (audioCtx) {
+          audioCtx.close();
+          audioCtx = null;
+        }
+
+        video.srcObject = null;
+
+        analyser = null;
+        source = null;
+        dataArray = null;
+
+        smoothValues.fill(0);
+        peakValues.fill(0);
+
+        buttonText.textContent = "Connect Audio & Screen";
+
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      /* Visualization */
+
+      function draw() {
+        animationId = requestAnimationFrame(draw);
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (!analyser) return;
+
+        analyser.getByteFrequencyData(dataArray);
+
+        const bands = 72;
+        const centerX = width / 2;
+        const centerY = height * 0.76;
+        const barWidth = Math.max(3.5, Math.min(6.5, (width / bands) * 0.7));
+        const maxBarHeight = height * 0.36;
+
+        let energy = 0;
+        for (let i = 0; i < bands; i++) energy += smoothValues[i];
+        energy /= bands;
+        const halo = ctx.createRadialGradient(
+          centerX,
+          centerY,
+          0,
+          centerX,
+          centerY,
+          width * (0.16 + energy * 0.12),
+        );
+        halo.addColorStop(0, `rgba(159, 113, 255, ${0.08 + energy * 0.14})`);
+        halo.addColorStop(0.55, `rgba(91, 111, 255, ${0.035 + energy * 0.06})`);
+        halo.addColorStop(1, "rgba(91, 111, 255, 0)");
+        ctx.fillStyle = halo;
+        ctx.fillRect(0, 0, width, height);
+
+        // Frequency spectrum
+
+        for (let i = 0; i < bands; i++) {
+          // Keep the strongest, most expressive frequency range and omit
+          // the quiet extreme highs on both sides of the display.
+          const frequencyStart = Math.floor(dataArray.length * 0.015);
+          const frequencyEnd = Math.floor(dataArray.length * 0.48);
+          const mirroredBand = i < bands / 2 ? i * 2 : (bands - 1 - i) * 2;
+          const start =
+            frequencyStart +
+            Math.floor(
+              Math.pow(mirroredBand / bands, 1.55) *
+                (frequencyEnd - frequencyStart),
+            );
+          const end = Math.max(
+            start + 1,
+            Math.floor(
+              frequencyStart +
+                Math.pow((mirroredBand + 1) / bands, 1.55) *
+                  (frequencyEnd - frequencyStart),
+            ),
+          );
+          let sum = 0;
+          for (let bin = start; bin < end; bin++) sum += dataArray[bin];
+          const value = sum / (end - start);
+          const normalized = Math.pow(value / 255, 0.72);
+          const attack = 0.48;
+          const release = 0.13;
+          smoothValues[i] +=
+            (normalized - smoothValues[i]) *
+            (normalized > smoothValues[i] ? attack : release);
+          peakValues[i] = Math.max(smoothValues[i], peakValues[i] - 0.012);
+
+          const level = smoothValues[i];
+          const rising = normalized - level;
+          if (rising > 0.045 && Math.random() < Math.min(0.9, rising * 5)) {
+            const halfBarHeight = (2 + level * maxBarHeight) / 2;
+            for (let n = 0; n < 6; n++) {
+              const fromBottom = n >= 3;
+              audioSparks.push({
+                x: ((i + 0.5) / bands) * width + (Math.random() - 0.5) * 8,
+                y: centerY + (fromBottom ? halfBarHeight : -halfBarHeight),
+                vx: (Math.random() - 0.5) * 1.8,
+                vy: (fromBottom ? 1 : -1) * (1.2 + Math.random() * 2.8),
+                life: 1,
+                size: 1.5 + Math.random() * 2.5,
+                hue: 258 + (i / bands) * 34,
+              });
+            }
+          }
+
+          const x = ((i + 0.5) / bands) * width;
+          const barHeight = 2 + level * maxBarHeight;
+          const alpha = 0.32 + level * 0.68;
+
+          ctx.beginPath();
+          ctx.moveTo(x, centerY - barHeight / 2);
+          ctx.lineTo(x, centerY + barHeight / 2);
+
+          const hue = 258 + (i / bands) * 34;
+          ctx.strokeStyle = `hsla(${hue}, 92%, ${58 + level * 12}%, ${alpha})`;
+          ctx.lineWidth = barWidth * (1.35 + level * 0.95);
+          ctx.lineCap = "round";
+
+          ctx.shadowBlur = 8 + level * 22;
+          ctx.shadowColor = `hsla(${hue}, 100%, 70%, .88)`;
+
+          ctx.stroke();
+
+          // Soft light blooms outward from both ends as each bar moves.
+          if (level > 0.08) {
+            const emission = ctx.createRadialGradient(
+              x,
+              centerY,
+              0,
+              x,
+              centerY,
+              5 + level * 18,
+            );
+            emission.addColorStop(
+              0,
+              `hsla(${hue}, 100%, 82%, ${0.12 + level * 0.22})`,
+            );
+            emission.addColorStop(1, `hsla(${hue}, 100%, 70%, 0)`);
+            ctx.fillStyle = emission;
+            ctx.fillRect(
+              x - 5 - level * 18,
+              centerY - barHeight / 2 - 5 - level * 18,
+              10 + level * 36,
+              barHeight + 10 + level * 36,
+            );
+
+            ctx.beginPath();
+            ctx.moveTo(x, centerY - barHeight / 2);
+            ctx.lineTo(x, centerY + barHeight / 2);
+            ctx.strokeStyle = `rgba(239, 231, 255, ${0.12 + level * 0.24})`;
+            ctx.lineWidth = Math.max(1, barWidth * 0.28);
+            ctx.shadowBlur = 12 + level * 16;
+            ctx.shadowColor = `hsla(${hue}, 100%, 84%, .9)`;
+            ctx.stroke();
+          }
+
+          if (level > 0.16 && i % 3 === 0) {
+            ctx.beginPath();
+            ctx.arc(
+              x,
+              centerY - barHeight / 2 - 3 - level * 7,
+              0.8 + level * 1.4,
+              0,
+              Math.PI * 2,
+            );
+            ctx.fillStyle = `rgba(226, 216, 255, ${0.2 + level * 0.65})`;
+            ctx.shadowBlur = 8 + level * 12;
+            ctx.shadowColor = "rgba(177, 139, 255, .9)";
+            ctx.fill();
+          }
+
+          const peakY =
+            centerY - maxBarHeight / 2 + peakValues[i] * maxBarHeight;
+          ctx.beginPath();
+          ctx.arc(x, peakY, 1 + peakValues[i], 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${hue}, 90%, 86%, ${0.25 + peakValues[i] * 0.7})`;
+          ctx.fill();
+        }
+
+        for (let i = audioSparks.length - 1; i >= 0; i--) {
+          const spark = audioSparks[i];
+          spark.x += spark.vx;
+          spark.y += spark.vy;
+          spark.vy += 0.025;
+          spark.life -= 0.018;
+          if (spark.life <= 0) {
+            audioSparks.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = spark.life;
+          ctx.fillStyle = `hsl(${spark.hue}, 100%, 88%)`;
+          ctx.shadowColor = `hsl(${spark.hue}, 100%, 75%)`;
+          ctx.shadowBlur = 14;
+          ctx.beginPath();
+          ctx.arc(spark.x, spark.y, spark.size * spark.life, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Ambient center glow
+
+        ctx.shadowBlur = 0;
+
+        let bassTotal = 0;
+        for (let i = 0; i < 15; i++) bassTotal += smoothValues[i];
+        const bass = bassTotal / 15;
+
+        const glowRadius = 120 + bass * 100;
+
+        const gradient = ctx.createRadialGradient(
+          centerX,
+          centerY,
+          0,
+          centerX,
+          centerY,
+          glowRadius,
+        );
+
+        gradient.addColorStop(0, "rgba(255,255,255,.08)");
+        gradient.addColorStop(0.35, "rgba(82,170,255,.12)");
+        gradient.addColorStop(0.75, "rgba(142,68,255,.06)");
+        gradient.addColorStop(1, "rgba(0,0,0,0)");
+
+        ctx.fillStyle = gradient;
+
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, glowRadius, 0, Math.PI * 2);
+
+        ctx.fill();
+      }
+    </script>
+  </body>
+</html>
